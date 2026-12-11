@@ -1,6 +1,7 @@
 const express = require('express');
 const app = express();
 const PORT = 3000;
+app.use(express.json());
 
 let tasks = [
     {
@@ -41,6 +42,29 @@ app.get('/tasks/:id', (req, res) => {
 
     res.json(task);
 });
+
+app.post('/tasks', (req, res) => {
+    const {title, description, priority, assignee} = req.body || {};
+
+    if(!title){
+        return res.status(400).json({
+            message: "title alanı zorunludur."
+        });
+    }
+
+    const newTask = {
+        id: tasks.length > 0 ? tasks[tasks.length -1].id + 1 : 1,
+        title,
+        description,
+        status: "pending",
+        priority,
+        assignee,
+        createdAt: new Date().toISOString(),
+    };
+
+    tasks.push(newTask);
+    res.status(201).json(newTask);
+})
 
 app.listen(PORT, () => {
     console.log(`Sunucu http://localhost:${PORT} adresinde çalışıyor.`);
