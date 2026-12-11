@@ -85,6 +85,19 @@ app.put('/tasks/:id', (req, res) => {
     res.json(task);
 });
 
+app.delete("/tasks/:id", (req, res) => {
+    const id = Number(req.params.id);
+    const index = tasks.findIndex((t) => t.id === id);
+
+    if(index === -1){
+        return res.status(404).json({message: "Görev Bulunamadı"});
+    }
+
+    const deletedTask = tasks.splice(index, 1)[0];
+
+    res.json({message: "Görev silindi.", task: deletedTask});
+});
+
 app.listen(PORT, () => {
     console.log(`Sunucu http://localhost:${PORT} adresinde çalışıyor.`);
 });
