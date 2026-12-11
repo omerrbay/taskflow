@@ -1,5 +1,5 @@
 const express = require('express');
-const logger = require("./middlewares/logger");
+const logger = require('./middlewares/logger');
 const taskRoutes = require('./routes/taskRoutes');
 
 const app = express();

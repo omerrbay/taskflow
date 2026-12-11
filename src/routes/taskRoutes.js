@@ -62,12 +62,12 @@ router.put('/:id', (req, res) => {
     res.json(task);
 });
 
-router.delete("/:id", (req, res) => {
+router.delete('/:id', (req, res) => {
     const id = Number(req.params.id);
     const index = tasks.findIndex((t) => t.id === id);
 
     if(index === -1){
-        return res.status(404).json({message: "Görev Bulunamadı."});
+        return res.status(404).json({message: "Görev bulunamadı."});
     }
 
     const deletedTask = tasks.splice(index, 1)[0];
