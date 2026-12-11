@@ -66,6 +66,25 @@ app.post('/tasks', (req, res) => {
     res.status(201).json(newTask);
 })
 
+app.put('/tasks/:id', (req, res) => {
+    const id = Number(req.params.id);
+    const task = tasks.find((t) => t.id === id);
+
+    if(!task){
+        return res.status(404).json({message: "Görev bulunamadı."});
+    }
+
+    const {title, description, status, priority, assignee} = req.body || {};
+
+    if(title !== undefined) task.title = title;
+    if(description !== undefined) task.description = description;
+    if(status !== undefined) task.status = status;
+    if(priority !== undefined) task.priority = priority;
+    if(assignee !== undefined) task.assignee = assignee;
+
+    res.json(task);
+});
+
 app.listen(PORT, () => {
     console.log(`Sunucu http://localhost:${PORT} adresinde çalışıyor.`);
 });
